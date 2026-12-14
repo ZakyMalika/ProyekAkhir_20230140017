@@ -6,26 +6,27 @@
 **Kelompok:** 11  
 **Program Studi:** Teknologi Informasi — Universitas Muhammadiyah Yogyakarta  
 **Mata Kuliah:** Analisis Big Data  
-
+Link Colab: https://colab.research.google.com/drive/1HpOUzCm8AaJGCSTTsOrWvBUxIKWAUGRk?usp=sharing 
 ---
 
-## 1. Deskripsi Singkat Proyek
-Proyek ini membangun *pipeline* Analisis Big Data secara *end-to-end* berbasis *cloud* (**Google Drive** dan **Google Colab**) menggunakan **Apache Spark (PySpark)** untuk mengolah **2.047.256 catatan kecelakaan lalu lintas di Inggris**. Alur kerja meliputi *data ingestion*, pembersihan *missing values* implisit, mitigasi kebocoran data (*data leakage*), rekayasa fitur waktu (*time feature engineering*), penyimpanan terkompresi dalam format **Apache Parquet**, pelatihan serta perbandingan tiga algoritma klasifikasi pada **Spark MLlib** (*Random Forest*, *Logistic Regression*, dan *Decision Tree*) dengan penanganan *class imbalance*, hingga penyajian *insight* dalam bentuk dashboard interaktif.
+## 1. Deskripsi Proyek
+Proyek ini mengimplementasikan *pipeline* Analisis Big Data secara *end-to-end* berbasis *cloud* (**Google Drive** dan **Google Colab**) menggunakan **Apache Spark (PySpark)** untuk mengolah **2.047.256 catatan kecelakaan lalu lintas di Inggris** (dataset *UK Road Safety: Traffic Accidents and Vehicles* dari Kaggle). Alur kerja mencakup *data ingestion*, pembersihan *missing values* implisit, mitigasi *data leakage*, rekayasa fitur waktu (*time feature engineering*), penyimpanan terkompresi dalam format **Apache Parquet**, pelatihan serta perbandingan tiga algoritma klasifikasi **Spark MLlib** (*Random Forest*, *Logistic Regression*, dan *Decision Tree*) dengan penanganan *class imbalance*, hingga ekspor data agregasi untuk visualisasi interaktif pada **Tableau Public**.
 
-## 2. Sumber Dataset
-* **Nama Dataset:** UK Road Safety: Traffic Accidents and Vehicles (`Accident_Information.csv`)
-* **Penyedia:** Department for Transport (UK) melalui Kaggle
-* **Tautan Dataset:** https://www.kaggle.com/datasets/tsiaras/uk-road-safety-accidents-and-vehicles
-* **Karakteristik Dataset:** 2.047.256 baris mentah (2.047.063 baris bersih), 34 kolom awal, ukuran file ~705,45 MB (format CSV).
-
-## 3. Kebutuhan & Dependensi
+## 2. Dependensi
 * **Lingkungan Eksekusi:** Google Colab (Runtime CPU standar, System RAM 12.7 GB)
-* **Cloud Storage:** Google Drive
-* **Bahasa & Library Utama:**
+* **Penyimpanan Cloud:** Google Drive
+* **Bahasa & Library Python:**
   * Python 3
-  * Apache Spark / PySpark (`pyspark.sql`, `pyspark.ml`)
-  * Pandas
-* **Alat Visualisasi:** Tableau Public
+  * `pyspark` (`pyspark.sql`, `pyspark.ml`)
+  * `pandas`
+* **Visualisasi:** Tableau Public
+
+## 3. Langkah Menjalankan
+1. Simpan folder utama **`11_Final_Report`** ke direktori utama Google Drive (`MyDrive/11_Final_Report/`), dan pastikan dataset mentah `Accident_Information.csv` berada di dalam folder `11_Final_Report/data/raw/`.
+2. Buka notebook `1_Source_Code/ProyekAkhir_20230140017.ipynb` menggunakan **Google Colab** dengan jenis runtime **CPU**.
+3. Pastikan konfigurasi path direktori pada **Sel 1** sudah sesuai dengan lokasi folder di Google Drive:
+   ```python
+   BASE_DIR = "/content/drive/MyDrive/11_Final_Report"
 
 ## 4. Struktur Folder (`11_Final_Report`)
 ```text
